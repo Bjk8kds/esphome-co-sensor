@@ -1,1 +1,62 @@
-# esphome-co-sensor
+# ESPHome CO Sensors
+
+[![ESPHome](https://img.shields.io/badge/ESPHome-Compatible-blue.svg)](https://esphome.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-darkred.svg)](https://opensource.org/licenses/MIT)
+
+ESPHome external components for Winsen electrochemical carbon monoxide (CO) sensors.
+
+## Supported Sensors
+
+| Sensor | Range | Status | Component |
+|--------|-------|--------|-----------|
+| **SC16-CO** | ppm | 🔵 Planned | `sc16_co` |
+| **GW31-CO** | ppm | 🔵 Planned | `gw31_co` |
+| **GB5141-CO** | ppm | 🔵 Planned | `gb5141_co` |
+
+## Features
+
+## Installation
+
+### External Component
+
+```yaml
+external_components:
+  - source: github://Bjk8kds/esphome-co-sensor
+    components: [ ]
+```
+
+### Local Installation
+
+## Wiring
+
+## Configuration
+
+## Configuration Parameters
+
+## Operating Modes Comparison
+
+| Feature | SC16-CO | GW31-CO | GB5141-CO |
+
+## Examples
+
+## Troubleshooting
+
+## Documentation
+
+## Contributing
+
+## License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+## Support
+
+- 📖 [ESPHome Documentation](https://esphome.io/)
+- 💬 [Home Assistant Community](https://community.home-assistant.io/)
+- 🐛 [Issue Tracker](https://github.com/Bjk8kds/esphome-co-sensor/issues)
+
+---
+
+Made with ❤️ for the ESPHome community

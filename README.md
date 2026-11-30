@@ -22,7 +22,7 @@ ESPHome external components for electrochemical carbon monoxide (CO) sensors.
 ```yaml
 external_components:
   - source: github://Bjk8kds/esphome-co-sensor
-    components: [ ]
+    components: [ sc16_co, gw31_co, gb5141_co ]
 ```
 
 ### Local Installation

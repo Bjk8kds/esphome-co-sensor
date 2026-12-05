@@ -43,6 +43,10 @@ external_components:
 
 ## Documentation
 
+- [SC16-CO Datasheet (PDF)](docs/747547909-Carbon-Mono-Oxide-Sensor-SC16-CO.pdf)
+- [GW31-CO Datasheet (PDF)](docs/GW31-CO+instruction+manual.pdf)
+- [GB5141-CO Datasheet (PDF)](docs/GB5141-CO-999.9模组V1.2.pdf)
+
 ## Contributing
 
 ## License

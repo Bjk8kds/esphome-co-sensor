@@ -7,6 +7,8 @@ ESPHome external components for electrochemical carbon monoxide (CO) sensors.
 
 ## Supported Sensors
 
+<!-- <img src="https://github.com/Bjk8kds/esphome-co-sensor/blob/main/docs/sc16-co.jpg" alt="SC16-CO" height="200"><img src="https://github.com/Bjk8kds/esphome-co-sensor/blob/main/docs/gw31-co.jpg" alt="GW31-CO" height="200"><img src="https://github.com/Bjk8kds/esphome-co-sensor/blob/main/docs/gb5141-co.jpg" alt="GB5141-CO" height="200"> -->
+
 | Sensor | Range | Status | Component |
 |--------|-------|--------|-----------|
 | **SC16-CO** | ppm | 🔵 Planned | `sc16_co` |

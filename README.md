@@ -13,7 +13,7 @@ ESPHome external components for electrochemical carbon monoxide (CO) sensor modu
 
 | Sensor | Range | Resolution | Status | Component |
 |--------|-------|------------|--------|-----------|
-| **SC16-CO** | 0-1000 ppm (extendable to 2000) | 1 ppm | 🟡 Released, Pending Test | `sc16_co` |
+| **SC16-CO** | 0-1000 ppm (extendable to 2000) | 1 ppm | ✅ Tested | `sc16_co` |
 | **GW31-CO** | 0-1000.0 ppm | 0.1 ppm | ✅ Tested | `gw31_co` |
 | **GB5141-CO** | 0-999.9 ppm | 0.1 ppm | 🟡 Released, Pending Test | `gb5141_co` |
 

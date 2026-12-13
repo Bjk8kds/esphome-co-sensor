@@ -102,26 +102,20 @@ void SC16COSensor::loop() {
 }
 
 void SC16COSensor::check_no_data_() {
-  uint32_t timeout = NO_DATA_TIMEOUT_MS;
-  if (this->qa_mode_enabled_) {
-    timeout += this->update_interval_;
-  }
-
-  if (millis() - this->last_transmission_ < timeout) {
+  // Only needed in active upload mode: a module left in Q&A mode (e.g. by an earlier
+  // configuration) stays there until it is power cycled, so no data ever arrives.
+  if (this->qa_mode_enabled_ || this->no_data_warned_) {
     return;
   }
 
-  if (!this->no_data_warned_) {
-    if (this->qa_mode_enabled_) {
-      ESP_LOGW(TAG, "No response to Q&A requests. Check wiring (ESP TX -> sensor RXD) and power");
-    } else {
-      // A module left in Q&A mode (e.g. by an earlier configuration) stays there until power cycled
-      ESP_LOGW(TAG, "No data received. If Q&A mode was used before, power cycle the SC16-CO "
-                    "to restore active upload. Otherwise check wiring and power");
-    }
-    this->status_set_warning();
-    this->no_data_warned_ = true;
+  if (millis() - this->last_transmission_ < NO_DATA_TIMEOUT_MS) {
+    return;
   }
+
+  ESP_LOGW(TAG, "No data received. If Q&A mode was used before, power cycle the SC16-CO "
+                "to restore active upload. Otherwise check wiring and power");
+  this->status_set_warning("No data received");
+  this->no_data_warned_ = true;
 }
 
 void SC16COSensor::parse_data_(const uint8_t *data) {

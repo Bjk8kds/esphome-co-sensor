@@ -134,26 +134,20 @@ void SC16COSensor::parse_data_(const uint8_t *data) {
     this->no_data_warned_ = false;
   }
 
-  // Byte4-5 = gas concentration (integer ppm), Byte6-7 = alarm concentration (ppm)
+  // Byte4-5 = gas concentration (integer ppm). Byte6-7 (alarm concentration) is not used:
+  // the alarm output is a custom option for bulk orders, and modules without it report 0xFFFF.
   uint16_t co_concentration = (uint16_t(data[4]) << 8) | data[5];
-  uint16_t alarm_threshold = (uint16_t(data[6]) << 8) | data[7];
 
   if (co_concentration > MAX_RANGE_PPM) {
     ESP_LOGW(TAG, "CO value out of range: %u ppm", (unsigned) co_concentration);
     return;
   }
 
-  ESP_LOGD(TAG, "CO: %u ppm, Alarm threshold: %u ppm", (unsigned) co_concentration, (unsigned) alarm_threshold);
+  ESP_LOGD(TAG, "CO: %u ppm", (unsigned) co_concentration);
 
   // Update sensors
   if (this->co_sensor_ != nullptr) {
     this->co_sensor_->publish_state(co_concentration);
-  }
-
-  // The threshold rarely changes: only publish when it does
-  if (this->alarm_threshold_sensor_ != nullptr &&
-      (!this->alarm_threshold_sensor_->has_state() || this->alarm_threshold_sensor_->state != alarm_threshold)) {
-    this->alarm_threshold_sensor_->publish_state(alarm_threshold);
   }
 }
 
@@ -187,7 +181,6 @@ void SC16COSensor::dump_config() {
     ESP_LOGCONFIG(TAG, "  Mode: Initiative (real-time)");
   }
   LOG_SENSOR("  ", "CO", this->co_sensor_);
-  LOG_SENSOR("  ", "Alarm Threshold", this->alarm_threshold_sensor_);
 }
 
 float SC16COSensor::get_setup_priority() const { return setup_priority::DATA; }

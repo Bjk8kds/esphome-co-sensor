@@ -5,7 +5,6 @@ from esphome.const import (
     CONF_ID,
     CONF_UPDATE_INTERVAL,
     DEVICE_CLASS_CARBON_MONOXIDE,
-    ENTITY_CATEGORY_DIAGNOSTIC,
     STATE_CLASS_MEASUREMENT,
     UNIT_PARTS_PER_MILLION,
 )
@@ -20,7 +19,6 @@ FINAL_VALIDATE_SCHEMA = uart.final_validate_device_schema(
 )
 
 CONF_CO = "co"
-CONF_ALARM_THRESHOLD = "alarm_threshold"
 
 DEPENDENCIES = ["uart"]
 
@@ -54,13 +52,6 @@ CONFIG_SCHEMA = cv.All(
                 device_class=DEVICE_CLASS_CARBON_MONOXIDE,
                 state_class=STATE_CLASS_MEASUREMENT,
             ),
-            # Datasheet Table 4/5: Byte6-7 = alarm concentration (Pin 5 alarm set point)
-            cv.Optional(CONF_ALARM_THRESHOLD): sensor.sensor_schema(
-                unit_of_measurement=UNIT_PARTS_PER_MILLION,
-                icon="mdi:alarm-light-outline",
-                accuracy_decimals=0,
-                entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
-            ),
         }
     )
     .extend(cv.COMPONENT_SCHEMA)
@@ -85,7 +76,3 @@ async def to_code(config):
     if CONF_CO in config:
         sens = await sensor.new_sensor(config[CONF_CO])
         cg.add(var.set_co_sensor(sens))
-
-    if CONF_ALARM_THRESHOLD in config:
-        sens = await sensor.new_sensor(config[CONF_ALARM_THRESHOLD])
-        cg.add(var.set_alarm_threshold_sensor(sens))

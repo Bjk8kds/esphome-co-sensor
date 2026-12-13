@@ -15,7 +15,6 @@ class SC16COSensor : public Component, public uart::UARTDevice {
   float get_setup_priority() const override;
 
   void set_co_sensor(sensor::Sensor *co_sensor) { co_sensor_ = co_sensor; }
-  void set_alarm_threshold_sensor(sensor::Sensor *alarm_threshold) { alarm_threshold_sensor_ = alarm_threshold; }
   void set_update_interval(uint32_t interval) { update_interval_ = interval; }
   void set_qa_mode_enabled(bool enabled) { qa_mode_enabled_ = enabled; }
 
@@ -26,7 +25,6 @@ class SC16COSensor : public Component, public uart::UARTDevice {
 
   // Sensors
   sensor::Sensor *co_sensor_{nullptr};
-  sensor::Sensor *alarm_threshold_sensor_{nullptr};
 
   // Configuration
   bool qa_mode_enabled_{false};      // true if update_interval is set

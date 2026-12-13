@@ -27,7 +27,6 @@ ESPHome external components for electrochemical carbon monoxide (CO) sensor modu
 - 📊 **Carbon Monoxide (CO)** measurement in ppm
 - 🔄 **Automatic mode selection** based on configuration (SC16-CO)
 - 🔄 **Dual mode support** for GW31-CO and GB5141-CO (Passive/Q&A modes)
-- 🔔 **Alarm threshold readout** (SC16-CO)
 - 🧪 **Fresh-air calibration action** (GW31-CO)
 - 🏠 **Home Assistant** integration ready
 - 📡 **UART communication** at 9600 baud
@@ -103,15 +102,13 @@ The component **automatically selects the operating mode** based on your configu
 No mode command exists: the module powers on in active upload mode, and the first read command switches it to Q&A mode.
 
 #### Real-time Monitoring (Initiative Mode)
-**No `update_interval`** = Receives data every second
+**No `update_interval`** = Receives data about every 2 seconds, as measured on a real module (the datasheet says 1 second)
 
 ```yaml
 sensor:
   - platform: sc16_co
     co:
       name: "Carbon Monoxide"
-    alarm_threshold:
-      name: "CO Alarm Threshold"
 ```
 
 #### Periodic Monitoring (Q&A Mode)
@@ -129,8 +126,9 @@ sensor:
 > There is no command to switch back to active upload. If you remove `update_interval`
 > after using Q&A mode, power cycle the module (restarting the ESP is not enough).
 
-> ℹ️ `alarm_threshold` reports the alarm set point sent by the module (Byte6-7, ppm).
-> It is read-only and published only when it changes.
+> ℹ️ The alarm output on PIN 5 (and its UART set point command) is not supported. Per the seller's
+> datasheet it is a custom option for bulk orders; modules without it report `0xFFFF` as alarm
+> set point (Byte6-7), which you can still see in the raw frames at `VERBOSE` log level.
 
 ### GW31-CO
 
@@ -214,7 +212,6 @@ sensor:
 |-----------|------|---------|-------------|
 | `update_interval` | time | - | If set (≥5s): Q&A mode<br>If not set: Initiative mode |
 | `co` | sensor | - | CO concentration sensor |
-| `alarm_threshold` | sensor | - | Alarm set point reported by the module (diagnostic) |
 | `uart_id` | id | - | UART bus ID |
 
 ### GW31-CO
@@ -244,11 +241,10 @@ sensor:
 | Feature | SC16-CO | GW31-CO | GB5141-CO |
 |---------|---------|---------|-----------|
 | **Mode Selection** | Automatic (based on `update_interval`) | Explicit (`mode` parameter) | Explicit (`mode` parameter) |
-| **Initiative/Passive Mode** | ✅ Every 1s | ✅ About every 0.5s (datasheet: 0.55s) | ✅ Every 0.55s |
+| **Initiative/Passive Mode** | ✅ About every 2s (datasheet: 1s) | ✅ About every 0.5s (datasheet: 0.55s) | ✅ Every 0.55s |
 | **Q&A Mode** | ✅ Supported | ✅ Supported | ✅ Supported |
 | **Min Q&A Interval** | 5 seconds | 5 seconds | 5 seconds |
 | **Back to Initiative/Passive** | ❌ Power cycle only | ✅ By command | ✅ By command |
-| **Alarm Threshold Readout** | ✅ Available | ❌ Not available | ❌ Not available |
 | **Calibration** | ❌ Not available | ✅ `gw31_co.calibrate` | ❌ Not available |
 | **Warm-up Time** | ≤3 minutes | 10 seconds | 5 seconds |
 | **First-use Burn-in** | Not specified | ≥48 hours | Not specified |
@@ -363,7 +359,7 @@ logger:
 
 ## Documentation
 
-- [SC16-CO Datasheet (PDF)](docs/747547909-Carbon-Mono-Oxide-Sensor-SC16-CO.pdf)
+- [SC16-CO Datasheet (PDF)](docs/SC16-CO-datasheet.pdf)
 - [GW31-CO Datasheet (PDF)](docs/GW31-CO+instruction+manual.pdf)
 - [GB5141-CO Datasheet (PDF, Chinese)](docs/GB5141-CO-999.9模组V1.2.pdf)
 

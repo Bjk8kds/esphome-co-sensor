@@ -183,7 +183,7 @@ It has no calibration command.
 ```yaml
 sensor:
   - platform: gb5141_co
-    mode: PASSIVE  # Continuous data every 0.55s
+    mode: PASSIVE  # Continuous data about every 1.3s (datasheet: 0.55s)
     co:
       name: "Carbon Monoxide"
 ```
@@ -200,7 +200,7 @@ sensor:
 
 > ℹ️ In Passive mode, both components publish a value at every frame:
 > - **GW31-CO**: about every 0.5s, as measured on a real module (the datasheet says 0.55s).
-> - **GB5141-CO**: every 0.55s according to the datasheet (not yet measured).
+> - **GB5141-CO**: about every 1.3s, as measured on a real module (the datasheet says 0.55s).
 >
 > To reduce the update rate in Home Assistant, add a filter such as `throttle_average: 10s` to `co`.
 
@@ -241,7 +241,7 @@ sensor:
 | Feature | SC16-CO | GW31-CO | GB5141-CO |
 |---------|---------|---------|-----------|
 | **Mode Selection** | Automatic (based on `update_interval`) | Explicit (`mode` parameter) | Explicit (`mode` parameter) |
-| **Initiative/Passive Mode** | ✅ About every 2s (datasheet: 1s) | ✅ About every 0.5s (datasheet: 0.55s) | ✅ Every 0.55s |
+| **Initiative/Passive Mode** | ✅ About every 2s (datasheet: 1s) | ✅ About every 0.5s (datasheet: 0.55s) | ✅ About every 1.3s (datasheet: 0.55s) |
 | **Q&A Mode** | ✅ Supported | ✅ Supported | ✅ Supported |
 | **Min Q&A Interval** | 5 seconds | 5 seconds | 5 seconds |
 | **Back to Initiative/Passive** | ❌ Power cycle only | ✅ By command | ✅ By command |

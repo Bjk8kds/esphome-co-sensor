@@ -99,12 +99,7 @@ void GW31COSensor::loop() {
           if (!this->validate_checksum_(this->qa_buffer_)) {
             ESP_LOGW(TAG, "QA: checksum mismatch");
           } else if (this->qa_buffer_[1] != GAS_NAME_CO) {
-            // The manual gives the same format as active upload (Byte1 = 0x17).
-            // Log anything else so the real answer format can be checked on hardware.
-            ESP_LOGW(TAG, "QA: unexpected response format: %02X %02X %02X %02X %02X %02X %02X %02X %02X",
-                     this->qa_buffer_[0], this->qa_buffer_[1], this->qa_buffer_[2], this->qa_buffer_[3],
-                     this->qa_buffer_[4], this->qa_buffer_[5], this->qa_buffer_[6], this->qa_buffer_[7],
-                     this->qa_buffer_[8]);
+            ESP_LOGV(TAG, "QA: unexpected gas name byte: %02X", this->qa_buffer_[1]);
           } else {
             this->parse_data_(this->qa_buffer_, "Q&A");
           }

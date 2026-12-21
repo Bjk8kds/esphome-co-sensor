@@ -345,12 +345,6 @@ binary_sensor:
 - **SC16-CO**: Check if `update_interval` is set correctly
 - **GW31-CO / GB5141-CO**: Verify `mode` parameter and TX connection
 
-### Unexpected Q&A Response (GW31-CO / GB5141-CO)
-The Q&A answer uses the same format as the active upload frame (Byte1 = `0x17`).
-This was confirmed on real GW31-CO modules; for GB5141-CO it is taken from the datasheet (not yet tested).
-If a module answers in another format, the component logs the raw frame as a warning
-(`QA: unexpected response format: ...`) and does not publish it. Please open an issue with that log line.
-
 ### Debug Logging
 Raw frames and sent commands are logged at `VERBOSE` level:
 ```yaml

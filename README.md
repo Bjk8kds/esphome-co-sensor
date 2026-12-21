@@ -15,7 +15,7 @@ ESPHome external components for electrochemical carbon monoxide (CO) sensor modu
 |--------|-------|------------|--------|-----------|
 | **SC16-CO** | 0-1000 ppm (extendable to 2000) | 1 ppm | ✅ Tested | `sc16_co` |
 | **GW31-CO** | 0-1000.0 ppm | 0.1 ppm | ✅ Tested | `gw31_co` |
-| **GB5141-CO** | 0-999.9 ppm | 0.1 ppm | 🟡 Released, Pending Test | `gb5141_co` |
+| **GB5141-CO** | 0-999.9 ppm | 0.1 ppm | ✅ Tested | `gb5141_co` |
 
 > ℹ️ **SC16-CO range**: the datasheet only states "0-1000 ppm (extendable to 2000)", without
 > explaining how the range is extended; there is no UART command for it. The `sc16_co`

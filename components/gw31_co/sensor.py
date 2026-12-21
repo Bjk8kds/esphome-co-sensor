@@ -78,7 +78,7 @@ async def to_code(config):
     cg.add(var.set_mode(config[CONF_MODE]))
 
     # For Q&A mode, use configured interval or default 60s.
-    # For PASSIVE mode, update_interval is ignored (sensor sends data every 0.55s).
+    # For PASSIVE mode, update_interval is ignored.
     if config[CONF_MODE] == "QA":
         if CONF_UPDATE_INTERVAL in config:
             cg.add(var.set_update_interval(config[CONF_UPDATE_INTERVAL].total_milliseconds))

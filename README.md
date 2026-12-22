@@ -264,6 +264,9 @@ sensor:
 > readings stayed slightly above zero (0.2-0.7 ppm in clean air) after the first power-up and
 > settled at 0.0-0.1 ppm after a few hours of continuous operation. The time may differ per module.
 
+> ℹ️ **GB5141-CO (observed)**: In clean air, the reading may alternate between 0.0 and 0.1 ppm.
+> If you prefer 0 ppm, add a filter in your YAML: `- lambda: return x <= 0.1 ? 0.0f : x;`
+
 ## Examples
 
 ### Basic Configuration
@@ -361,6 +364,8 @@ binary_sensor:
 ### Non-zero Readings in Clean Air
 - **GB5141-CO**: small readings (below 1 ppm) right after the first power-up are expected.
   Keep the module powered for a few hours, avoid power cycling it repeatedly during this time.
+- **GB5141-CO**: in clean air, the reading may alternate between 0.0 and 0.1 ppm (the 0.1 ppm
+  resolution step). If you prefer 0 ppm, add a filter: `- lambda: return x <= 0.1 ? 0.0f : x;`
 
 ### Debug Logging
 Raw frames and sent commands are logged at `VERBOSE` level:

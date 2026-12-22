@@ -3,7 +3,7 @@
 [![ESPHome](https://img.shields.io/badge/ESPHome-Compatible-blue.svg)](https://esphome.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-darkred.svg)](https://opensource.org/licenses/MIT)
 
-ESPHome external components for electrochemical carbon monoxide (CO) sensor modules.
+ESPHome external components for OEM electrochemical carbon monoxide (CO) sensor modules.
 
 > 🟢 **NB**: For Winsen CO modules (ZE07-CO, ZE15-CO, ZE730-CO), see [esphome-winsen-co-sensor](https://github.com/Bjk8kds/esphome-winsen-co-sensor).
 
@@ -18,7 +18,7 @@ ESPHome external components for electrochemical carbon monoxide (CO) sensor modu
 | **GB5141-CO** | 0-999.9 ppm | 0.1 ppm | ✅ Tested | `gb5141_co` |
 
 > ℹ️ **SC16-CO range**: the datasheet only states "0-1000 ppm (extendable to 2000)", without
-> explaining how the range is extended; there is no UART command for it. The `sc16_co`
+> explaining how the range is extended, there is no UART command for it. The `sc16_co`
 > component accepts values up to 2000 ppm, so readings above 1000 ppm on a standard module
 > are outside its rated range.
 
@@ -127,7 +127,7 @@ sensor:
 > after using Q&A mode, power cycle the module (restarting the ESP is not enough).
 
 > ℹ️ The alarm output on PIN 5 (and its UART set point command) is not supported. Per the seller's
-> datasheet it is a custom option for bulk orders; modules without it report `0xFFFF` as alarm
+> datasheet it is a custom option for bulk orders, modules without it report `0xFFFF` as alarm
 > set point (Byte6-7), which you can still see in the raw frames at `VERBOSE` log level.
 
 ### GW31-CO
@@ -158,7 +158,7 @@ sensor:
 The `gw31_co.calibrate` action sends the module's fresh-air calibration command.
 Per the manual, use it when readings drift (for example after pressure stress or strong vibration),
 **after keeping the sensor in clean air for at least 5 minutes**. The module completes the calibration
-within 5 seconds; readings are ignored during that time.
+within 5 seconds, readings are ignored during that time.
 
 ```yaml
 sensor:
@@ -178,6 +178,11 @@ button:
 
 GB5141-CO uses the same protocol as GW31-CO and requires **explicit mode selection**.
 It has no calibration command.
+
+> ⚠️ **Sensor element**: the module may ship with the CO element separate from the board.
+> Insert it into the coin holder with the flat side up, facing the clip marked "+".
+> Keep the module powered continuously after the first install, see the note under
+> [Operating Modes Comparison](#operating-modes-comparison).
 
 #### Passive Mode (Default)
 ```yaml
@@ -250,6 +255,10 @@ sensor:
 | **First-use Burn-in** | Not specified | ≥48 hours | Not specified |
 
 > ℹ️ Readings are ignored during the warm-up time after boot.
+
+> ℹ️ **GB5141-CO**: the datasheet does not specify a first-use burn-in. On the tested module,
+> readings stayed slightly above zero (0.2-0.7 ppm in clean air) after the first power-up and
+> settled at 0.0-0.1 ppm after a few hours of continuous operation. The time may differ per module.
 
 ## Examples
 
@@ -344,6 +353,10 @@ binary_sensor:
 ### Mode Issues
 - **SC16-CO**: Check if `update_interval` is set correctly
 - **GW31-CO / GB5141-CO**: Verify `mode` parameter and TX connection
+
+### Non-zero Readings in Clean Air
+- **GB5141-CO**: small readings (below 1 ppm) right after the first power-up are expected.
+  Keep the module powered for a few hours; avoid power cycling it repeatedly during this time.
 
 ### Debug Logging
 Raw frames and sent commands are logged at `VERBOSE` level:

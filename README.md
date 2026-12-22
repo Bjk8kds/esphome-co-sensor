@@ -7,6 +7,10 @@ ESPHome external components for OEM electrochemical carbon monoxide (CO) sensor 
 
 > 🟢 **NB**: For Winsen CO modules (ZE07-CO, ZE15-CO, ZE730-CO), see [esphome-winsen-co-sensor](https://github.com/Bjk8kds/esphome-winsen-co-sensor).
 
+> ⚠️ **Accuracy**: these low-cost modules use unbranded sensor elements. In tests against Winsen
+> sensors, they responded less reliably, and results may differ per module.
+> Do not use them as a life-safety CO alarm.
+
 ## Supported Sensors
 
 <img src="docs/sc16-co.jpg" alt="SC16-CO" height="200"><img src="docs/gw31-co.jpg" alt="GW31-CO" height="200"><img src="docs/gb5141-co.jpg" alt="GB5141-CO" height="200">
@@ -356,7 +360,7 @@ binary_sensor:
 
 ### Non-zero Readings in Clean Air
 - **GB5141-CO**: small readings (below 1 ppm) right after the first power-up are expected.
-  Keep the module powered for a few hours; avoid power cycling it repeatedly during this time.
+  Keep the module powered for a few hours, avoid power cycling it repeatedly during this time.
 
 ### Debug Logging
 Raw frames and sent commands are logged at `VERBOSE` level:
